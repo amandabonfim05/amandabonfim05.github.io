@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanda Bonfim · Desenvolvedora Full-Stack</title>
+  <meta name="description" content="Portfólio interativo de Amanda Bonfim: desenvolvedora full-stack, RPA e cloud. Projetos, carreira, habilidades e certificações." />
+  <meta property="og:title" content="Amanda Bonfim · Desenvolvedora Full-Stack" />
+  <meta property="og:description" content="Portfólio interativo: projetos, carreira, habilidades e certificações." />
+  <meta name="theme-color" content="#070b1a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
+  <link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- HUD -->
+  <header class="hud">
+    <a href="#start" class="hud-logo" aria-label="Início">AB<span class="blink">_</span></a>
+    <nav class="hud-nav" aria-label="Seções">
+      <a href="#player" data-i18n="nav.player">Jogadora</a>
+      <a href="#career" data-i18n="nav.career">Carreira</a>
+      <a href="#galaxy" data-i18n="nav.galaxy">Projetos</a>
+      <a href="#lanes" data-i18n="nav.lanes">Habilidades</a>
+      <a href="#trophies" data-i18n="nav.trophies">Troféus</a>
+      <a href="#contact" data-i18n="nav.contact">Contato</a>
+    </nav>
+    <div class="hud-right">
+      <div class="xp" title="XP">
+        <span class="xp-label">XP</span>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+      <div class="ach-count" title="Conquistas" id="achCount">🏆 0/8</div>
+      <button class="lang" id="langBtn" aria-label="Mudar idioma">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section id="start" class="start">
+      <div class="start-text">
+        <p class="pixel small glow-cyan" data-i18n="start.player">PLAYER 1 · READY</p>
+        <h1 class="title">Amanda<br /><span class="grad">Bonfim</span></h1>
+        <p class="typed"><span id="typed"></span><span class="caret">|</span></p>
+        <p class="lead" data-i18n="start.lead">Desenvolvedora full-stack e estudante de Engenharia de Software em Salvador. Crio sites que vão para produção, APIs, automações (RPA) e soluções em cloud.</p>
+        <div class="start-actions">
+          <a href="#player" class="btn btn-primary pixel"><span class="blink">▶</span> <span data-i18n="start.cta">PRESS START</span></a>
+          <a href="https://github.com/amandabonfim05" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="start-tags">
+          <span>🌐 Web</span><span>⚙️ Backend</span><span>🤖 RPA</span><span>☁️ Cloud</span>
+        </div>
+      </div>
+
+      <!-- Planeta-bola orbitado por foguete -->
+      <div class="planet-wrap" aria-hidden="true">
+        <div class="orbit orbit-1"><div class="rocket">🚀</div></div>
+        <div class="orbit orbit-2"><div class="moon">🎮</div></div>
+        <div class="planet-ball">
+          <svg viewBox="0 0 200 200" class="ball-svg">
+            <defs>
+              <radialGradient id="ballShade" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="60%" stop-color="#dbe4ff" />
+                <stop offset="100%" stop-color="#7b87b8" />
+              </radialGradient>
+              <clipPath id="ballClip"><circle cx="100" cy="100" r="96" /></clipPath>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="url(#ballShade)" />
+            <g clip-path="url(#ballClip)" class="ball-spin" fill="#111827">
+              <polygon points="100,62 124,80 115,108 85,108 76,80" />
+              <polygon points="38,48 58,40 70,60 58,78 36,72" />
+              <polygon points="162,48 142,40 130,60 142,78 164,72" />
+              <polygon points="30,128 50,118 64,136 54,158 32,152" />
+              <polygon points="170,128 150,118 136,136 146,158 168,152" />
+              <polygon points="88,160 112,160 120,184 100,198 80,184" />
+              <g stroke="#111827" stroke-width="3">
+                <line x1="100" y1="62" x2="100" y2="30" /><line x1="76" y1="80" x2="58" y2="78" />
+                <line x1="124" y1="80" x2="142" y2="78" /><line x1="85" y1="108" x2="64" y2="136" />
+                <line x1="115" y1="108" x2="136" y2="136" /><line x1="85" y1="108" x2="88" y2="160" />
+                <line x1="115" y1="108" x2="112" y2="160" />
+              </g>
+            </g>
+          </svg>
+          <div class="ring"></div>
+        </div>
+      </div>
+      <a href="#player" class="scroll-hint pixel" aria-label="Rolar">▼</a>
+    </section>
+
+    <!-- PLAYER CARD -->
+    <section id="player" class="section" data-ach="player">
+      <div class="sec-head">
+        <span class="pixel level">LEVEL 01</span>
+        <h2 data-i18n="player.title">Ficha da jogadora</h2>
+        <p class="sub" data-i18n="player.sub">Escalação titular: perfil, objetivo e atributos</p>
+      </div>
+      <div class="player-grid">
+        <div class="fut-card" id="futCard" tabindex="0" aria-label="Carta da jogadora">
+          <div class="fut-inner">
+            <div class="fut-front">
+              <div class="fut-top">
+                <div>
+                  <div class="fut-ovr pixel" title="Camisa 10">10</div>
+                  <div class="fut-pos pixel">DEV</div>
+                  <div class="fut-flag">🇧🇷</div>
+                </div>
+                <div class="fut-avatar">👩🏽‍🚀</div>
+              </div>
+              <div class="fut-name">AMANDA BONFIM</div>
+              <div class="fut-stats" id="futStats"></div>
+              <div class="fut-hint pixel" data-i18n="player.flip">CLIQUE PARA VIRAR</div>
+            </div>
+            <div class="fut-back">
+              <h3 class="pixel small" data-i18n="player.langs">IDIOMAS</h3>
+              <div id="langList"></div>
+              <h3 class="pixel small" data-i18n="player.edu">UNIVERSIDADE</h3>
+              <p><b>UCSAL</b><br /><span data-i18n="player.degree">Bacharelado em Engenharia de Software</span><br /><span class="muted" data-i18n="player.degreeMeta">Ingresso 2023/2 · Cursando</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-info">
+          <div class="panel">
+            <h3 class="pixel small glow-orange" data-i18n="player.profile">PERFIL</h3>
+            <p data-i18n="player.profileText">Estudante de Engenharia de Software com experiência profissional em TI, desenvolvimento de sistemas, suporte a usuários e automação de processos. Tenho experiência prática em projetos freelance de sites e RPA e vivência com sistemas corporativos. Perfil organizado, analítico e voltado à resolução de problemas.</p>
+          </div>
+          <div class="panel">
+            <h3 class="pixel small glow-cyan" data-i18n="player.goal">OBJETIVO</h3>
+            <p data-i18n="player.goalText">Atuar como Desenvolvedora Júnior, com foco em Desenvolvimento Web, Backend, RPA/Automação e Cloud, aplicando o que sei de software, bancos de dados, APIs e automação para construir soluções eficientes.</p>
+          </div>
+          <div class="panel">
+            <h3 class="pixel small glow-green" data-i18n="player.traits">HABILIDADES ESPECIAIS</h3>
+            <div class="traits" id="traits"></div>
+          </div>
+          <div class="panel">
+            <h3 class="pixel small glow-pink" data-i18n="player.interests">INTERESSES PROFISSIONAIS</h3>
+            <div class="chips" id="interests"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREER -->
+    <section id="career" class="section pitch-bg" data-ach="career">
+      <div class="sec-head">
+        <span class="pixel level">LEVEL 02</span>
+        <h2 data-i18n="career.title">Histórico de transferências</h2>
+        <p class="sub" data-i18n="career.sub">Os clubes por onde passei, do mais recente ao primeiro</p>
+      </div>
+      <div class="pitch">
+        <div class="pitch-lines" aria-hidden="true"><span class="mid"></span><span class="circle"></span><span class="box l"></span><span class="box r"></span></div>
+        <ol class="transfers" id="transfers"></ol>
+      </div>
+
+      <!-- Mini-game: pênalti -->
+      <div class="penalty panel" id="penalty">
+        <div class="penalty-head">
+          <h3 class="pixel small glow-green" data-i18n="pen.title">INTERVALO · COBRE UM PÊNALTI</h3>
+          <span class="pixel small" id="penScore">⚽ 0 · 🧤 0</span>
+        </div>
+        <div class="goal" id="goal" aria-hidden="true">
+          <div class="net"></div>
+          <div class="keeper" id="keeper">🧤</div>
+          <div class="ball" id="penBall">⚽</div>
+        </div>
+        <div class="penalty-ctrl">
+          <span data-i18n="pen.aim">Escolha o canto:</span>
+          <button class="btn btn-ghost" data-shot="left" data-i18n="pen.left">← Esquerda</button>
+          <button class="btn btn-ghost" data-shot="center" data-i18n="pen.center">Meio</button>
+          <button class="btn btn-ghost" data-shot="right" data-i18n="pen.right">Direita →</button>
+        </div>
+        <p class="pen-msg pixel small" id="penMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- GALAXY -->
+    <section id="galaxy" class="section" data-ach="galaxy">
+      <div class="sec-head">
+        <span class="pixel level">LEVEL 03</span>
+        <h2 data-i18n="galaxy.title">Mapa da galáxia</h2>
+        <p class="sub" data-i18n="galaxy.sub">Cada planeta é um projeto. Clique em um para abrir o briefing da missão.</p>
+      </div>
+      <div class="filters" id="filters" role="tablist"></div>
+      <div class="galaxy-wrap">
+        <div class="galaxy" id="galaxyMap">
+          <div class="sun pixel">AB</div>
+        </div>
+        <aside class="briefing panel" id="briefing" aria-live="polite">
+          <p class="pixel small glow-cyan" data-i18n="galaxy.briefing">BRIEFING DO PROJETO</p>
+          <div id="briefBody">
+            <p class="muted" data-i18n="galaxy.pick">Selecione um planeta para ver os detalhes.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="mission-grid" id="missionGrid"></div>
+    </section>
+
+    <!-- LANES -->
+    <section id="lanes" class="section" data-ach="lanes">
+      <div class="sec-head">
+        <span class="pixel level">LEVEL 04</span>
+        <h2 data-i18n="lanes.title">Final olímpica de habilidades</h2>
+        <p class="sub" data-i18n="lanes.sub">Seis raias, uma para cada área técnica do meu currículo</p>
+      </div>
+      <div class="pool" id="pool"></div>
+    </section>
+
+    <!-- TROPHIES -->
+    <section id="trophies" class="section" data-ach="trophies">
+      <div class="sec-head">
+        <span class="pixel level">LEVEL 05</span>
+        <h2 data-i18n="trophies.title">Sala de troféus</h2>
+        <p class="sub" data-i18n="trophies.sub">Cursos e certificações. Clique em uma medalha para ver o certificado.</p>
+      </div>
+      <div class="cabinet" id="cabinet"></div>
+      <div class="panel courses">
+        <h3 class="pixel small glow-orange" data-i18n="trophies.courses">ITENS COLETADOS NA UCSAL · DISCIPLINAS</h3>
+        <div class="chips" id="courses"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact" data-ach="contact">
+      <p class="pixel continue" data-i18n="contact.continue">CONTINUE?</p>
+      <div class="countdown pixel" id="countdown">9</div>
+      <h2 data-i18n="contact.title">Vamos jogar no mesmo time?</h2>
+      <p class="sub" data-i18n="contact.sub">Estou aberta a oportunidades como Desenvolvedora Júnior: Web, Backend, RPA e Cloud.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="mailBtn" href="#">✉️ E-mail</a>
+        <a class="btn btn-ghost" id="liBtn" href="#" target="_blank" rel="noopener">in LinkedIn</a>
+        <a class="btn btn-ghost" id="ghBtn" href="#" target="_blank" rel="noopener">⌨ GitHub</a>
+      </div>
+      <p class="pixel tiny muted secret" data-i18n="contact.secret">dica: ↑ ↑ ↓ ↓ ← → ← → B A</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="year"></span> Amanda Bonfim</span>
+    <span class="muted" data-i18n="foot.made">Feito com HTML, CSS e JavaScript puros · Salvador, BA</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="konami" id="konami" aria-hidden="true">🏊‍♀️</div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
