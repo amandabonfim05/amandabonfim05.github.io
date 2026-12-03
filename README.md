@@ -1,6 +1,6 @@
 # 🪐 Amanda Bonfim — Portfólio Interativo
 
-> Meu portfólio em formato de jogo: o currículo vira fases inspiradas nas coisas de que eu gosto, que são **espaço, futebol, natação e videogame**.
+> Meu portfólio em formato de jogo: o currículo vira fases inspiradas nas coisas de que eu gosto: **espaço, futebol, natação e videogame**.
 >
 > 🌐 **[amandabonfim05.github.io](https://amandabonfim05.github.io)**
 
