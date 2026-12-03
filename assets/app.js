@@ -1,5 +1,3 @@
-/* Portfólio interativo — Amanda Bonfim
-   Tudo que é conteúdo fica em data.js; aqui só a lógica. */
 (() => {
   "use strict";
   const D = window.PORTFOLIO;
@@ -9,10 +7,9 @@
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem("ab:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem("ab:" + k, JSON.stringify(v)); } catch { /* sem storage, segue o jogo */ } },
+    set(k, v) { try { localStorage.setItem("ab:" + k, JSON.stringify(v)); } catch { } },
   };
 
-  /* ---------------- Idioma ---------------- */
   const EN = {
     "nav.player": "Player", "nav.career": "Career", "nav.galaxy": "Projects", "nav.lanes": "Skills",
     "nav.trophies": "Trophies", "nav.contact": "Contact",
@@ -91,7 +88,6 @@
   }
   $("#langBtn").addEventListener("click", () => { lang = lang === "pt" ? "en" : "pt"; store.set("lang", lang); applyLang(); });
 
-  /* ---------------- Céu estrelado ---------------- */
   const cv = $("#stars"), cx = cv.getContext("2d");
   let stars = [], shooting = null, W = 0, H = 0, DPR = 1;
   function resize() {
@@ -128,7 +124,6 @@
   }
   addEventListener("resize", resize); resize(); requestAnimationFrame(sky);
 
-  /* ---------------- Texto digitado ---------------- */
   let typedTimer;
   function restartTyped() {
     clearTimeout(typedTimer);
@@ -146,14 +141,12 @@
     })();
   }
 
-  /* ---------------- XP (progresso da rolagem) ---------------- */
   const xp = $("#xpFill");
   addEventListener("scroll", () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     xp.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
   }, { passive: true });
 
-  /* ---------------- Conquistas ---------------- */
   const ACH_KEYS = ["player", "career", "galaxy", "lanes", "trophies", "contact", "goal", "konami"];
   const ACH_ICON = { player: "🃏", career: "📋", galaxy: "🪐", lanes: "🏊‍♀️", trophies: "🏆", contact: "🕹️", goal: "⚽", konami: "🚀" };
   let got = new Set(store.get("ach", []).filter((k) => ACH_KEYS.includes(k)));
@@ -178,7 +171,6 @@
     setTimeout(() => { el.classList.remove("show"); setTimeout(nextToast, 450); }, 2600);
   }
 
-  /* ---------------- Ficha da jogadora ---------------- */
   function renderPlayer() {
     $("#futStats").innerHTML = D.traits.slice(0, 6).map((x) => `<div><b>${x.key}</b> ${x.icon}</div>`).join("");
     $("#traits").innerHTML = D.traits.map((x) => `<div class="trait">${x.icon} ${L(x, "")}<span class="tk">${x.key}</span></div>`).join("");
@@ -192,7 +184,6 @@
   card.addEventListener("click", flip);
   card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
 
-  /* ---------------- Carreira ---------------- */
   function renderCareer() {
     $("#transfers").innerHTML = D.career.map((c, i) => {
       const period = c.periodEndPt ? c.period + L(c, "periodEnd") : (lang === "en" && c.periodEn ? c.periodEn : c.period);
@@ -207,7 +198,6 @@
     }).join("");
   }
 
-  /* ---------------- Pênalti ---------------- */
   let score = store.get("pen", { g: 0, s: 0 }), shooting2 = false;
   const POS = { left: "18%", center: "50%", right: "82%" };
   const showScore = () => { $("#penScore").textContent = `⚽ ${score.g} · 🧤 ${score.s}`; };
@@ -235,9 +225,8 @@
     }, 480);
   }));
 
-  /* ---------------- Galáxia de projetos ---------------- */
   let filter = "all", selected = null;
-  const RINGS = [150, 225, 300]; // raios em px num mapa de 680px
+  const RINGS = [150, 225, 300];
   function renderGalaxy() {
     const map = $("#galaxyMap");
     $$(".g-orbit, .g-arm", map).forEach((n) => n.remove());
@@ -316,7 +305,6 @@
     if (!e.target.closest(".planet")) $("#galaxyMap").classList.remove("paused");
   });
 
-  /* ---------------- Raias ---------------- */
   const MEDALS = ["🥇", "🥈", "🥉", "🏅", "🏅", "🏅"];
   function renderLanes() {
     $("#pool").innerHTML = D.lanes.map((l, i) => `<div class="lane" data-lane="${i}">
@@ -339,7 +327,6 @@
     }, reduced ? 0 : i * 220));
   }
 
-  /* ---------------- Troféus ---------------- */
   function renderTrophies() {
     $("#cabinet").innerHTML = D.trophies.map((x) => {
       const icon = x.medal === "gold" ? "🏆" : x.medal === "silver" ? "🥈" : "🥉";
@@ -353,7 +340,6 @@
     $("#courses").innerHTML = D.courses[lang].map((c) => `<span class="chip">${c}</span>`).join("");
   }
 
-  /* ---------------- Contato ---------------- */
   $("#mailBtn").href = "mailto:" + D.contact.email;
   $("#liBtn").href = D.contact.linkedin;
   $("#ghBtn").href = D.contact.github;
@@ -366,7 +352,6 @@
     cdTimer = setInterval(() => { n = n > 0 ? n - 1 : 9; el.textContent = n; }, 1000);
   }
 
-  /* ---------------- Código secreto ---------------- */
   const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   let kpos = 0;
   addEventListener("keydown", (e) => {
@@ -382,7 +367,6 @@
     }
   });
 
-  /* ---------------- Observadores ---------------- */
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
@@ -404,7 +388,6 @@
     $$(".reveal:not(.in)").forEach((el) => rv.observe(el));
   }
 
-  /* ---------------- Montagem ---------------- */
   function renderAll() {
     renderPlayer(); renderCareer(); renderFilters(); renderGalaxy(); renderMissions(); renderLanes(); renderTrophies();
     if (selected) select(selected);

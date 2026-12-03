@@ -1,4 +1,3 @@
-// Conteúdo do portfólio. Para atualizar o site, edite só este arquivo.
 const GH = "https://github.com/amandabonfim05";
 const CERT = "assets/certificados/";
 
@@ -9,7 +8,6 @@ window.PORTFOLIO = {
     github: GH,
   },
 
-  // Ficha da jogadora: competências comportamentais do currículo
   traits: [
     { key: "LOG", pt: "Raciocínio lógico", en: "Logical thinking", icon: "🧠" },
     { key: "PRB", pt: "Resolução de problemas", en: "Problem solving", icon: "🛠️" },
@@ -27,7 +25,6 @@ window.PORTFOLIO = {
     { flag: "🇮🇹", pt: "Italiano", en: "Italian", lvl: 1, lvlPt: "Básico", lvlEn: "Basic" },
   ],
 
-  // Carreira, da mais recente para a mais antiga
   career: [
     {
       club: "Grupo Vitalmed", crest: "VM", color: "#e11d48",
@@ -92,7 +89,6 @@ window.PORTFOLIO = {
     },
   ],
 
-  // Projetos = planetas da galáxia
   projects: [
     {
       id: "tvb", emoji: "⚖️", cat: "web", color: "#f59e0b", featured: true,
@@ -184,7 +180,6 @@ window.PORTFOLIO = {
     },
   ],
 
-  // Raias de natação = competências técnicas do currículo
   lanes: [
     { pt: "Linguagens", en: "Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "HTML", "CSS", "Dart", "AdvPL"] },
     { pt: "Desenvolvimento", en: "Development", items: ["Node.js", "React", "Next.js", "NestJS", "APIs REST", "Spring Boot", "Flutter"] },
@@ -194,7 +189,6 @@ window.PORTFOLIO = {
     { pt: "Ferramentas", en: "Tools", items: ["Protheus/TOTVS", "Domínio Sistemas", "Figma", "Linux"] },
   ],
 
-  // Troféus = cursos e certificações
   trophies: [
     { medal: "gold", name: "AWS Cloud Practitioner", org: "AWS Treina Brasil", meta: "12h17 · 2026", url: CERT + "aws-cloud-practitioner.pdf" },
     { medal: "gold", name: "Fundamentos de Nuvem", nameEn: "Cloud Fundamentals", org: "AWS Treina Brasil", meta: "3h11 · 2026", url: CERT + "aws-fundamentos-nuvem.pdf" },
